@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Deletion Request</title>
+  <style>
+    :root {
+      --bg-1: #0f172a;
+      --bg-2: #1e293b;
+      --card: rgba(255, 255, 255, 0.08);
+      --text: #e2e8f0;
+      --muted: #cbd5e1;
+      --accent: #34d399;
+      --accent-hover: #10b981;
+      --border: rgba(255, 255, 255, 0.2);
+      --shadow: 0 20px 40px rgba(2, 6, 23, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 10%, #22c55e 0%, transparent 30%),
+        radial-gradient(circle at 80% 90%, #34d399 0%, transparent 35%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      position: relative;
+    }
+
+    main {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 34px 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .language-wrap {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 5;
+    }
+
+    .language-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .language-button:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.2);
+    }
+
+    .language-flag {
+      width: 22px;
+      height: 15px;
+      border-radius: 3px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .language-menu {
+      margin-top: 8px;
+      list-style: none;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      min-width: 168px;
+      display: none;
+      overflow: hidden;
+    }
+
+    .language-wrap.open .language-menu {
+      display: block;
+    }
+
+    .language-option {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    .language-option:hover {
+      background: rgba(52, 211, 153, 0.15);
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 14px;
+      letter-spacing: 0.2px;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+
+    .description {
+      margin-bottom: 20px;
+    }
+
+    .email-button {
+      display: inline-block;
+      margin-top: 8px;
+      text-decoration: none;
+      background: var(--accent);
+      color: #06202a;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 12px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .email-button:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .note {
+      margin-top: 18px;
+      font-size: 0.95rem;
+      color: #bbf7d0;
+    }
+  </style>
+</head>
+<body>
+  <div class="language-wrap">
+    <button id="languageButton" class="language-button" type="button" aria-haspopup="true" aria-expanded="false">
+      <img id="selectedFlag" class="language-flag" src="https://flagcdn.com/w40/gb.png" alt="United Kingdom Flag">
+      <span id="selectedLanguageText">English</span>
+    </button>
+    <ul id="languageMenu" class="language-menu" role="menu" aria-label="Dil secimi">
+      <li>
+        <button class="language-option" type="button" data-lang="tr">
+          <img class="language-flag" src="https://flagcdn.com/w40/tr.png" alt="Turkiye Bayragi">
+          Türkçe
+        </button>
+      </li>
+      <li>
+        <button class="language-option" type="button" data-lang="en">
+          <img class="language-flag" src="https://flagcdn.com/w40/gb.png" alt="United Kingdom Flag">
+          English
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <main>
+    <h1 id="pageTitle">Account Deletion Request</h1>
+    <p id="descriptionText" class="description">
+      To request deletion of your account and related data, please send an email
+      to the address below. After your request is reviewed, the deletion process
+      will be started as soon as possible.
+    </p>
+
+    <a id="emailButtonText" class="email-button" href="mailto:ourgamesstudios@gmail.com">
+      Send an email to ourgamesstudios@gmail.com
+    </a>
+
+    <p id="noteText" class="note">
+      Please include your account-related user details in your email. This helps
+      us verify your request faster.
+    </p>
+  </main>
+
+  <script>
+    const translations = {
+      tr: {
+        pageTitle: "Hesap Silme Talebi",
+        descriptionText: "Hesabınızın ve ilişkili verilerinizin silinmesini talep etmek için aşağıdaki e-posta adresine mail gönderebilirsiniz. Talebiniz incelendikten sonra silme işlemi en kısa sürede başlatılır.",
+        emailButtonText: "ourgamesstudios@gmail.com adresine mail gonder",
+        noteText: "Lütfen mailinize hesapla ilişkili kullanıcı bilgilerinizi ekleyin. Bu, talebinizi daha hızlı doğrulamamıza yardımcı olur.",
+        documentTitle: "Hesap Silme Talebi",
+        htmlLang: "tr",
+        selectedLanguageText: "Türkçe",
+        selectedFlagSrc: "https://flagcdn.com/w40/tr.png",
+        selectedFlagAlt: "Turkiye Bayragi"
+      },
+      en: {
+        pageTitle: "Account Deletion Request",
+        descriptionText: "To request deletion of your account and related data, please send an email to the address below. After your request is reviewed, the deletion process will be started as soon as possible.",
+        emailButtonText: "Send an email to ourgamesstudios@gmail.com",
+        noteText: "Please include your account-related user details in your email. This helps us verify your request faster.",
+        documentTitle: "Account Deletion Request",
+        htmlLang: "en",
+        selectedLanguageText: "English",
+        selectedFlagSrc: "https://flagcdn.com/w40/gb.png",
+        selectedFlagAlt: "United Kingdom Flag"
+      }
+    };
+
+    const languageWrap = document.querySelector(".language-wrap");
+    const languageButton = document.getElementById("languageButton");
+    const languageMenu = document.getElementById("languageMenu");
+    const selectedFlag = document.getElementById("selectedFlag");
+    const selectedLanguageText = document.getElementById("selectedLanguageText");
+    const languageOptions = document.querySelectorAll(".language-option");
+    const pageTitle = document.getElementById("pageTitle");
+    const descriptionText = document.getElementById("descriptionText");
+    const emailButtonText = document.getElementById("emailButtonText");
+    const noteText = document.getElementById("noteText");
+
+    function applyLanguage(language) {
+      const selected = translations[language] || translations.tr;
+      pageTitle.textContent = selected.pageTitle;
+      descriptionText.textContent = selected.descriptionText;
+      emailButtonText.textContent = selected.emailButtonText;
+      noteText.textContent = selected.noteText;
+      document.title = selected.documentTitle;
+      document.documentElement.lang = selected.htmlLang;
+      selectedLanguageText.textContent = selected.selectedLanguageText;
+      selectedFlag.src = selected.selectedFlagSrc;
+      selectedFlag.alt = selected.selectedFlagAlt;
+    }
+
+    function closeLanguageMenu() {
+      languageWrap.classList.remove("open");
+      languageButton.setAttribute("aria-expanded", "false");
+    }
+
+    languageButton.addEventListener("click", () => {
+      const isOpen = languageWrap.classList.toggle("open");
+      languageButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    languageOptions.forEach((option) => {
+      option.addEventListener("click", () => {
+        const selectedLanguage = option.getAttribute("data-lang");
+        applyLanguage(selectedLanguage);
+        closeLanguageMenu();
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!languageWrap.contains(event.target)) {
+        closeLanguageMenu();
+      }
+    });
+
+    applyLanguage("en");
+  </script>
+</body>
+</html>
